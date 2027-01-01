@@ -3,20 +3,16 @@ set -e
 
 mount -o remount,size=2G /run/archiso/cowspace
 
-pacman -Sy --needed --noconfirm niri firefox alacritty fish ttf-dejavu
+pacman -Sy --needed --noconfirm sway alacritty firefox fish
 
-mkdir -p ~/.config/niri
-cat > ~/.config/niri/config.kdl << 'EOF'
-spawn-at-startup "firefox"
-spawn-at-startup "alacritty" "-e" "fish"
+mkdir -p ~/.config/sway
+cp /etc/sway/config ~/.config/sway/config
+cat >> ~/.config/sway/config << 'EOF'
 
-binds {
-    Mod+T { spawn "alacritty" "-e" "fish"; }
-    Mod+Q { close-window; }
-    Mod+Left { focus-column-left; }
-    Mod+Right { focus-column-right; }
-    Mod+Shift+E { quit; }
-}
+set $term alacritty -e fish
+bindsym --no-warn $mod+Return exec $term
+exec alacritty -e fish
+exec firefox
 EOF
 
-exec niri-session
+exec sway
