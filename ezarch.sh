@@ -9,4 +9,4 @@ kitty
 mkdir -p ~/.config/niri
 cat > ~/.config/niri/config.kdl << 'EOF'
 spawn-at-startup "firefox"
-spawn-at-startup "alacritty" "fish"
+spawn-at-startup "alacritty" "-e" "fish"
