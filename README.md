@@ -1,2 +1,2 @@
 # ezarch
-Run script via "bash /ezarch/easierlivearch.sh"
+Run script via "bash /ezarch/ezarch.sh"
