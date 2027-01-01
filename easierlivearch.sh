@@ -1,11 +1,8 @@
 sudo mount -o remount,size=2G /run/archiso/cowspace
-pacman -Sy labwc
+pacman -Sy niri
 pacman -Sy firefox
 pacman -Sy foot
 pacman -Sy fish
-labwc
+niri-session
 firefox
-foot
-mkdir -p ~/.config/labwc
-cp /usr/share/doc/labwc/rc.xml ~/.config/labwc/
-
+kitty
